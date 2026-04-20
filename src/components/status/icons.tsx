@@ -8,11 +8,11 @@ import {
   SyncAltIcon,
   UnknownIcon,
 } from '@patternfly/react-icons';
-import dangerColor from '@patternfly/react-tokens/dist/js/global_danger_color_100';
+import dangerColor/* CODEMODS: you should update this color token, original v5 token was global_danger_color_100 */ from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd";
 import blueDefaultColor from '@patternfly/react-tokens/dist/js/global_default_color_200';
-import disabledColor from '@patternfly/react-tokens/dist/js/global_disabled_color_100';
-import blueInfoColor from '@patternfly/react-tokens/dist/js/global_palette_blue_300';
-import warningColor from '@patternfly/react-tokens/dist/js/global_warning_color_100';
+import disabledColor/* CODEMODS: you should update this color token, original v5 token was global_disabled_color_100 */ from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd";
+import blueInfoColor/* CODEMODS: you should update this color token, original v5 token was global_palette_blue_300 */ from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd";
+import warningColor/* CODEMODS: you should update this color token, original v5 token was global_warning_color_100 */ from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd";
 
 export {
   BlueInfoCircleIcon,

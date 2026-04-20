@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 
 import { Split, SplitItem, Tooltip } from '@patternfly/react-core';
 import { ExclamationTriangleIcon, HeartBrokenIcon } from '@patternfly/react-icons';
-import RedColor from '@patternfly/react-tokens/dist/js/global_danger_color_100';
-import YellowColor from '@patternfly/react-tokens/dist/js/global_warning_color_100';
+import RedColor/* CODEMODS: you should update this color token, original v5 token was global_danger_color_100 */ from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd";
+import YellowColor/* CODEMODS: you should update this color token, original v5 token was global_warning_color_100 */ from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd";
 
 import { GitOpsEnvironmentService, GitOpsHealthResources } from '../utils/gitops-types';
 
