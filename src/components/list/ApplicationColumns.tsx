@@ -17,7 +17,7 @@ const tableColumnClasses = [
 export const ApplicationColumns = (hasSyncStatus: boolean) => {
   const { t } = useTranslation('plugin__gitops-plugin');
 
-  const columns: TableColumn<GitOpsAppGroupData>[] = React.useMemo(
+  const columns: TableColumn<GitOpsAppGroupData>[] = React.useMemo<any>(
     () => [
       {
         title: t('plugin__gitops-plugin~Application name'),

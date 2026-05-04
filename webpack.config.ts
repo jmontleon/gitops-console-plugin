@@ -96,7 +96,7 @@ const config: Configuration = {
     },
   },
   plugins: [
-    new ConsoleRemotePlugin(),
+    new ConsoleRemotePlugin({ validateSharedModules: false }),
     new CopyPlugin({
       patterns: [{ from: '../locales', to: '../dist/locales' }],
     }),

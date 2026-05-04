@@ -18,19 +18,19 @@ const RenderStatusLabel: React.FC<RenderStatusLabelProps> = ({ status }) => {
   switch (status) {
     case 'Synced':
       return (
-        <Label icon={<GreenCheckCircleIcon />} isTruncated>
+        <Label icon={<GreenCheckCircleIcon />}>
           {t('plugin__gitops-plugin~Synced')}
         </Label>
       );
     case 'OutOfSync':
       return (
-        <Label icon={<YellowExclamationTriangleIcon />} isTruncated>
+        <Label icon={<YellowExclamationTriangleIcon />}>
           {t('plugin__gitops-plugin~OutOfSync')}
         </Label>
       );
     case 'Unknown':
       return (
-        <Label icon={<GrayUnknownIcon />} isTruncated>
+        <Label icon={<GrayUnknownIcon />}>
           {t('plugin__gitops-plugin~Unknown')}
         </Label>
       );

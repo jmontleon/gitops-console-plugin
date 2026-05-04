@@ -10,7 +10,7 @@ import { DeploymentHistoryTableColumnClasses } from './DeploymentHistoryTableCol
 export const DeploymentHistoryColumns = () => {
   const { t } = useTranslation('plugin__gitops-plugin');
 
-  const columns: TableColumn<GitOpsHistoryData>[] = React.useMemo(
+  const columns: TableColumn<GitOpsHistoryData>[] = React.useMemo<any>(
     () => [
       {
         title: t('plugin__gitops-plugin~Deployment Time'),

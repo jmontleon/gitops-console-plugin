@@ -7,6 +7,7 @@
     "jsx": "react",
     "allowJs": true,
     "strict": false,
+    "skipLibCheck": true,
     "noUnusedLocals": true,
     "lib": ["dom", "es2017"],
   },
