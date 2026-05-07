@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { GitOpsHistoryData } from 'src/components/utils/gitops-types';
 
 import { TableColumn } from '@openshift-console/dynamic-plugin-sdk';
-import { sortable } from '@patternfly/react-table';
+import { sortable as pf6Sortable } from '@patternfly/react-table';
+
+const sortable = pf6Sortable as any;
 
 import { DeploymentHistoryTableColumnClasses } from './DeploymentHistoryTableColumnClasses';
 

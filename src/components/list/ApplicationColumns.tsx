@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next';
 import * as classNames from 'classnames';
 
 import { TableColumn } from '@openshift-console/dynamic-plugin-sdk';
-import { sortable } from '@patternfly/react-table';
+import { sortable as pf6Sortable } from '@patternfly/react-table';
+
+const sortable = pf6Sortable as any;
 
 import { GitOpsAppGroupData } from '../utils/gitops-types';
 
