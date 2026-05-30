@@ -43,9 +43,7 @@ export const MetadataLabels: React.FC<MetadataLabelsProps> = ({ kind, labels }) 
     <LabelGroup numLabels={10} className="co-label-group metadata-labels-group">
       {Object.keys(labels || {})?.map((key) => {
         return (
-          <LabelL key={key} kind={kind} name={key} value={labels[key]} expand={true}>
-            {labels[key] ? `${key}=${labels[key]}` : key}
-          </LabelL>
+          <LabelL key={key} kind={kind} name={key} value={labels[key]} expand={true} />
         );
       })}
     </LabelGroup>

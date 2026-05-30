@@ -40,7 +40,7 @@ const HealthStatus: React.FC<HealthProps> = ({ status, message }) => {
       targetIcon = <HealthUnknownIcon />;
   }
 
-  let showStatus: React.ReactFragment;
+  let showStatus: React.ReactNode;
   if (message) {
     showStatus = (
       <div>
@@ -48,7 +48,7 @@ const HealthStatus: React.FC<HealthProps> = ({ status, message }) => {
           aria-label="Health Status"
           headerContent={<div>{status}</div>}
           bodyContent={<div>{message}</div>}
-          appendTo="inline"
+          appendTo={() => document.body}
         >
           <Button variant="link" isInline component="span">
             {targetIcon} {status}

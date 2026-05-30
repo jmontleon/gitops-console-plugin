@@ -48,7 +48,7 @@ const ActionsDropdown: React.FC<ActionsDropdownProps> = ({
       data-test-id={id}
       isOpen={isOpen}
       onOpenChange={(open: boolean) => setIsOpen(open)}
-      popperProps={{ appendTo: 'inline', position: 'right' }}
+      popperProps={{ appendTo: () => document.body, position: 'right' }}
       toggle={Toggle}
     >
       <DropdownList>

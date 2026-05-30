@@ -14,7 +14,6 @@ import {
   NumberInput,
   Page,
   PageSection,
-  PageSectionVariants,
   Title,
 } from '@patternfly/react-core';
 
@@ -73,7 +72,7 @@ const RolloutDetailsTab: React.FC<RolloutDetailsTabProps> = ({ obj }) => {
   return (
     <Page>
       <PageSection
-        variant={PageSectionVariants.default}
+        variant={"default"}
         className={classNames('co-m-pane__body', { 'co-m-pane__body--section-heading': true })}
       >
         <Title headingLevel="h2" className="co-section-heading">
@@ -147,7 +146,7 @@ const RolloutDetailsTab: React.FC<RolloutDetailsTabProps> = ({ obj }) => {
           </Flex>
         </Flex>
       </PageSection>
-      <PageSection variant={PageSectionVariants.default} hasShadowTop={true}>
+      <PageSection variant={"default"} hasShadowTop={true}>
         <Title headingLevel="h2" className="co-section-heading">
           {t('Conditions')}
         </Title>

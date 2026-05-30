@@ -11,7 +11,6 @@ import {
   Flex,
   FlexItem,
   PageSection,
-  PageSectionVariants,
   Title,
 } from '@patternfly/react-core';
 
@@ -88,7 +87,7 @@ const ProjectDetailsTab: React.FC<ProjectDetailsTabProps> = ({ obj, match }) => 
   return (
     <>
       <PageSection
-        variant={PageSectionVariants.default}
+        variant={"default"}
         className={classNames('co-m-pane__body', { 'co-m-pane__body--section-heading': true })}
       >
         <Title headingLevel="h2" className="co-section-heading">

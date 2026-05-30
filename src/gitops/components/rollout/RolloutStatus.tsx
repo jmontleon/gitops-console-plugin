@@ -44,7 +44,7 @@ export const RolloutStatusFragment: React.FC<RolloutStatusProps> = ({ status, me
       <span style={{ paddingRight: '4px' }}>Phase:</span>
       {icon} <span style={{ paddingLeft: '4px' }}>{status}</span>{' '}
       {status == RolloutStatus.Degraded && message && (
-        <Tooltip content={message} appendTo="inline">
+        <Tooltip content={message} appendTo={() => document.body}>
           <InfoCircleIcon style={{ paddingLeft: '4px' }} />
         </Tooltip>
       )}

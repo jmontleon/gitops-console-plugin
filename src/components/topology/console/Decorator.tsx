@@ -6,6 +6,7 @@ import { Decorator as PfDecorator } from '@patternfly/react-topology';
 import './Decorator.scss';
 
 type DecoratorTypes = {
+  children?: React.ReactNode;
   x: number;
   y: number;
   radius: number;

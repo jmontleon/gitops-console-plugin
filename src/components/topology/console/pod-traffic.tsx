@@ -76,7 +76,7 @@ export const PodTraffic: React.FC<PodTrafficProp> = ({ podName, namespace, toolt
         <div data-test="pod-traffic-status">
           <Tooltip
             position="top"
-            appendTo="inline"
+            appendTo={() => document.body}
             content={
               receivingTraffic ? t('public~Receiving Traffic') : t('public~Not Receiving Traffic')
             }

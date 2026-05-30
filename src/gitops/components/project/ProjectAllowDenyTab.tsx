@@ -12,7 +12,6 @@ import {
   List,
   ListItem,
   PageSection,
-  PageSectionVariants,
   Panel,
   PanelMain,
   Title,
@@ -96,7 +95,7 @@ const ProjectAllowDenyTab: React.FC<ProjectAllowDenyTabProps> = ({ obj }) => {
   return (
     <>
       <PageSection
-        variant={PageSectionVariants.default}
+        variant={"default"}
         className="co-m-pane__body co-m-pane__body--section-heading"
         hasShadowTop={true}
       >
@@ -131,7 +130,7 @@ const ProjectAllowDenyTab: React.FC<ProjectAllowDenyTabProps> = ({ obj }) => {
       </PageSection>
 
       <PageSection
-        variant={PageSectionVariants.default}
+        variant={"default"}
         className="co-m-pane__body co-m-pane__body--section-heading"
         hasShadowTop={true}
       >
@@ -156,7 +155,7 @@ const ProjectAllowDenyTab: React.FC<ProjectAllowDenyTabProps> = ({ obj }) => {
 
       <PageSection
         hasShadowTop={true}
-        variant={PageSectionVariants.default}
+        variant={"default"}
         className="co-m-pane__body co-m-pane__body--section-heading"
       >
         <FieldLevelHelp

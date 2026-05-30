@@ -96,6 +96,7 @@ export const ResourceSvgIcon: React.FC<ResourceIconProps> = ({ kind, badge }) =>
 };
 
 interface StatusIconProps {
+  children?: React.ReactNode;
   status: string;
   x?: number;
   y?: number;

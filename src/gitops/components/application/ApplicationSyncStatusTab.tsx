@@ -261,7 +261,7 @@ const ApplicationSyncStatusTab: React.FC<ApplicationSyncStatusTabProps> = ({ obj
           </Flex>
         </Flex>
       </PageSection>
-      <PageSection variant={PageSectionVariants.default}>
+      <PageSection variant={"default"}>
         <Title headingLevel="h2" className="co-section-heading">
           {t('Resources Last Synced')}
         </Title>

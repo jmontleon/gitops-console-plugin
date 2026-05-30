@@ -24,7 +24,7 @@ import {
 
 import './details-page-header.scss';
 
-const PaneHeading: React.FC = ({ children }) => (
+const PaneHeading: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
   <Flex
     alignItems={{ default: 'alignItemsCenter' }}
     justifyContent={{ default: 'justifyContentSpaceBetween' }}
@@ -35,6 +35,7 @@ const PaneHeading: React.FC = ({ children }) => (
 
 type DetailsPageTitleProps = {
   breadcrumb: React.ReactNode;
+  children?: React.ReactNode;
 };
 
 const DetailsPageTitle: React.FC<DetailsPageTitleProps> = ({ breadcrumb, children }) => (

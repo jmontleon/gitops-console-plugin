@@ -75,7 +75,7 @@ const ApplicationHealthStatusIcon = ({ status }: { status: HealthStatus }) => {
           justifyContent: 'center',
         }}
       >
-        <Tooltip content={status} popperProps={{ appendTo: 'inline' }}>{icon}</Tooltip>
+        <Tooltip content={status} appendTo={() => document.body}>{icon}</Tooltip>
       </div>
     </foreignObject>
   );
@@ -116,7 +116,7 @@ const ApplicationSyncStatusIcon = ({ status }: { status: SyncStatus }) => {
           fill: `${successColor}`,
         }}
       >
-        <Tooltip content={status} popperProps={{ appendTo: 'inline' }}>{icon}</Tooltip>
+        <Tooltip content={status} appendTo={() => document.body}>{icon}</Tooltip>
       </div>
     </foreignObject>
   );

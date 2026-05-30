@@ -78,7 +78,7 @@ const ResourceDetailsAttributes: React.FC<ResourceDetailsAttributesProps> = ({
       <DescriptionListGroup>
         <DescriptionListTermHelpText>
           <Popover
-            appendTo="inline"
+            appendTo={() => document.body}
             headerContent={<div>Name</div>}
             bodyContent={
               <div>
@@ -125,7 +125,7 @@ const ResourceDetailsAttributes: React.FC<ResourceDetailsAttributesProps> = ({
       <DescriptionListGroup>
         <DescriptionListTermHelpText>
           <Popover
-            appendTo="inline"
+            appendTo={() => document.body}
             headerContent={<div>Namespace</div>}
             bodyContent={
               <div>
@@ -175,7 +175,7 @@ const ResourceDetailsAttributes: React.FC<ResourceDetailsAttributesProps> = ({
       <DescriptionListGroup>
         <DescriptionListTermHelpText>
           <Popover
-            appendTo="inline"
+            appendTo={() => document.body}
             headerContent={<div>Labels</div>}
             bodyContent={
               <div>
@@ -289,7 +289,7 @@ const ResourceDetailsAttributes: React.FC<ResourceDetailsAttributesProps> = ({
       <DescriptionListGroup>
         <DescriptionListTermHelpText>
           <Popover
-            appendTo="inline"
+            appendTo={() => document.body}
             headerContent={<div>Annotations</div>}
             bodyContent={
               <div>
@@ -364,7 +364,7 @@ const ResourceDetailsAttributes: React.FC<ResourceDetailsAttributesProps> = ({
       <DescriptionListGroup>
         <DescriptionListTermHelpText>
           <Popover
-            appendTo="inline"
+            appendTo={() => document.body}
             headerContent={<div>Created at</div>}
             bodyContent={
               <div>
@@ -417,7 +417,7 @@ const ResourceDetailsAttributes: React.FC<ResourceDetailsAttributesProps> = ({
         <DescriptionListGroup>
           <DescriptionListTermHelpText>
             <Popover
-              appendTo="inline"
+              appendTo={() => document.body}
               headerContent={<div>Owner</div>}
               bodyContent={
                 <div>
@@ -465,7 +465,7 @@ const ResourceDetailsAttributes: React.FC<ResourceDetailsAttributesProps> = ({
         <DescriptionListGroup>
           <DescriptionListTermHelpText>
             <Popover
-              appendTo="inline"
+              appendTo={() => document.body}
               headerContent={<div>Status</div>}
               bodyContent={
                 <div>
@@ -503,7 +503,7 @@ const ResourceDetailsAttributes: React.FC<ResourceDetailsAttributesProps> = ({
         <DescriptionListGroup>
           <DescriptionListTermHelpText>
             <Popover
-              appendTo="inline"
+              appendTo={() => document.body}
               headerContent={<div>Generated Apps</div>}
               bodyContent={
                 <div>
@@ -541,7 +541,7 @@ const ResourceDetailsAttributes: React.FC<ResourceDetailsAttributesProps> = ({
         <DescriptionListGroup>
           <DescriptionListTermHelpText>
             <Popover
-              appendTo="inline"
+              appendTo={() => document.body}
               headerContent={<div>Generators</div>}
               bodyContent={
                 <div>
@@ -579,7 +579,7 @@ const ResourceDetailsAttributes: React.FC<ResourceDetailsAttributesProps> = ({
         <DescriptionListGroup>
           <DescriptionListTermHelpText>
             <Popover
-              appendTo="inline"
+              appendTo={() => document.body}
               headerContent={<div>App Project</div>}
               bodyContent={
                 <div>
@@ -618,7 +618,7 @@ const ResourceDetailsAttributes: React.FC<ResourceDetailsAttributesProps> = ({
         <DescriptionListGroup>
           <DescriptionListTermHelpText>
             <Popover
-              appendTo="inline"
+              appendTo={() => document.body}
               headerContent={<div>Repository</div>}
               bodyContent={
                 <div>
