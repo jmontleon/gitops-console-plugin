@@ -14,6 +14,7 @@ import {
   PageSection,
   PageSectionVariants,
   Panel,
+  PanelMain,
   Title,
 } from '@patternfly/react-core';
 
@@ -35,22 +36,21 @@ const renderStringArray = (items: string[] | undefined, t: (key: string) => stri
           const denyRule = isDenyRule(el);
           const displayValue = getDisplayValue(el);
           return (
-            <ListItem key={idx}>
-              {denyRule ? (
-                <span>
+            <ListItem
+              key={idx}
+              icon={
+                denyRule ? (
                   <Badge isRead color="red" className="pf-u-mr-sm">
                     {t('Deny')}
                   </Badge>
-                  <code>{displayValue}</code>
-                </span>
-              ) : (
-                <span>
+                ) : (
                   <Badge isRead color="green" className="pf-u-mr-sm">
                     {t('Allow')}
                   </Badge>
-                  <code>{displayValue}</code>
-                </span>
-              )}
+                )
+              }
+            >
+              <code>{displayValue}</code>
             </ListItem>
           );
         })}
@@ -106,25 +106,27 @@ const ProjectAllowDenyTab: React.FC<ProjectAllowDenyTabProps> = ({ obj }) => {
             <ArgoCDLink href={argoCDUrl} />
           </div>
         )}
-        <Panel className="pf-v5-u-background-color-200 pf-v5-u-p-md">
-          <Grid hasGutter>
-            <GridItem span={12} md={6}>
-              <Card className="pf-v5-u-h-100">
-                <CardHeader>
-                  <Title headingLevel="h5">{t('Repositories')}</Title>
-                </CardHeader>
-                <CardBody>{renderStringArray(spec.sourceRepos, t)}</CardBody>
-              </Card>
-            </GridItem>
-            <GridItem span={12} md={6}>
-              <Card className="pf-v5-u-h-100">
-                <CardHeader>
-                  <Title headingLevel="h5">{t('Namespaces')}</Title>
-                </CardHeader>
-                <CardBody>{renderStringArray(spec.sourceNamespaces, t)}</CardBody>
-              </Card>
-            </GridItem>
-          </Grid>
+        <Panel className="pf-v6-u-p-md">
+          <PanelMain>
+            <Grid hasGutter>
+              <GridItem span={12} md={6}>
+                <Card className="pf-v6-u-h-100">
+                  <CardHeader>
+                    <Title headingLevel="h5">{t('Repositories')}</Title>
+                  </CardHeader>
+                  <CardBody>{renderStringArray(spec.sourceRepos, t)}</CardBody>
+                </Card>
+              </GridItem>
+              <GridItem span={12} md={6}>
+                <Card className="pf-v6-u-h-100">
+                  <CardHeader>
+                    <Title headingLevel="h5">{t('Namespaces')}</Title>
+                  </CardHeader>
+                  <CardBody>{renderStringArray(spec.sourceNamespaces, t)}</CardBody>
+                </Card>
+              </GridItem>
+            </Grid>
+          </PanelMain>
         </Panel>
       </PageSection>
 
@@ -137,16 +139,18 @@ const ProjectAllowDenyTab: React.FC<ProjectAllowDenyTabProps> = ({ obj }) => {
           title={t('Allowed Destinations')}
           helpText={t('Allowed Destinations help')}
         />
-        <Panel className="pf-v5-u-background-color-200 pf-v5-u-p-md">
-          <Grid hasGutter>
-            <GridItem>
-              <Card className="pf-v5-u-h-100">
-                <CardBody>
-                  <DestinationsList destinations={spec.destinations} />
-                </CardBody>
-              </Card>
-            </GridItem>
-          </Grid>
+        <Panel className="pf-v6-u-p-md">
+          <PanelMain>
+            <Grid hasGutter>
+              <GridItem>
+                <Card className="pf-v6-u-h-100">
+                  <CardBody>
+                    <DestinationsList destinations={spec.destinations} />
+                  </CardBody>
+                </Card>
+              </GridItem>
+            </Grid>
+          </PanelMain>
         </Panel>
       </PageSection>
 
@@ -159,49 +163,51 @@ const ProjectAllowDenyTab: React.FC<ProjectAllowDenyTabProps> = ({ obj }) => {
           title={t('Resource Allow/Deny Lists')}
           helpText={t('Resource Allow/Deny Lists help')}
         />
-        <Panel className="pf-v5-u-background-color-200 pf-v5-u-p-md">
-          <Grid hasGutter>
-            <GridItem span={12} md={6} lg={3}>
-              <Card className="pf-v5-u-h-100">
-                <CardHeader>
-                  <Title headingLevel="h5">{t('Cluster Resource Allow List')}</Title>
-                </CardHeader>
-                <CardBody>
-                  <ResourceAllowDenyList list={spec.clusterResourceWhitelist} />
-                </CardBody>
-              </Card>
-            </GridItem>
-            <GridItem span={12} md={6} lg={3}>
-              <Card className="pf-v5-u-h-100">
-                <CardHeader>
-                  <Title headingLevel="h5">{t('Cluster Resource Deny List')}</Title>
-                </CardHeader>
-                <CardBody>
-                  <ResourceAllowDenyList list={spec.clusterResourceBlacklist} />
-                </CardBody>
-              </Card>
-            </GridItem>
-            <GridItem span={12} md={6} lg={3}>
-              <Card className="pf-v5-u-h-100">
-                <CardHeader>
-                  <Title headingLevel="h5">{t('Namespace Resource Allow List')}</Title>
-                </CardHeader>
-                <CardBody>
-                  <ResourceAllowDenyList list={spec.namespaceResourceWhitelist} />
-                </CardBody>
-              </Card>
-            </GridItem>
-            <GridItem span={12} md={6} lg={3}>
-              <Card className="pf-v5-u-h-100">
-                <CardHeader>
-                  <Title headingLevel="h5">{t('Namespace Resource Deny List')}</Title>
-                </CardHeader>
-                <CardBody>
-                  <ResourceAllowDenyList list={spec.namespaceResourceBlacklist} />
-                </CardBody>
-              </Card>
-            </GridItem>
-          </Grid>
+        <Panel className="pf-v6-u-p-md">
+          <PanelMain>
+            <Grid hasGutter>
+              <GridItem span={12} md={6} lg={3}>
+                <Card className="pf-v6-u-h-100">
+                  <CardHeader>
+                    <Title headingLevel="h5">{t('Cluster Resource Allow List')}</Title>
+                  </CardHeader>
+                  <CardBody>
+                    <ResourceAllowDenyList list={spec.clusterResourceWhitelist} />
+                  </CardBody>
+                </Card>
+              </GridItem>
+              <GridItem span={12} md={6} lg={3}>
+                <Card className="pf-v6-u-h-100">
+                  <CardHeader>
+                    <Title headingLevel="h5">{t('Cluster Resource Deny List')}</Title>
+                  </CardHeader>
+                  <CardBody>
+                    <ResourceAllowDenyList list={spec.clusterResourceBlacklist} />
+                  </CardBody>
+                </Card>
+              </GridItem>
+              <GridItem span={12} md={6} lg={3}>
+                <Card className="pf-v6-u-h-100">
+                  <CardHeader>
+                    <Title headingLevel="h5">{t('Namespace Resource Allow List')}</Title>
+                  </CardHeader>
+                  <CardBody>
+                    <ResourceAllowDenyList list={spec.namespaceResourceWhitelist} />
+                  </CardBody>
+                </Card>
+              </GridItem>
+              <GridItem span={12} md={6} lg={3}>
+                <Card className="pf-v6-u-h-100">
+                  <CardHeader>
+                    <Title headingLevel="h5">{t('Namespace Resource Deny List')}</Title>
+                  </CardHeader>
+                  <CardBody>
+                    <ResourceAllowDenyList list={spec.namespaceResourceBlacklist} />
+                  </CardBody>
+                </Card>
+              </GridItem>
+            </Grid>
+          </PanelMain>
         </Panel>
       </PageSection>
     </>

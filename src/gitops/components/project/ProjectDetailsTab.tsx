@@ -7,6 +7,7 @@ import { useK8sWatchResource } from '@openshift-console/dynamic-plugin-sdk';
 import {
   Badge,
   DescriptionList,
+  DescriptionListGroup,
   Flex,
   FlexItem,
   PageSection,
@@ -105,96 +106,98 @@ const ProjectDetailsTab: React.FC<ProjectDetailsTabProps> = ({ obj, match }) => 
           <Flex flex={{ default: 'flex_2' }} direction={{ default: 'column' }}>
             <FlexItem>
               <DescriptionList className="pf-c-description-list">
-                {isDefaultProject && (
-                  <DetailsDescriptionGroup
-                    title={t('Project Type')}
-                    help={t(
-                      'The default project is created automatically and cannot be deleted. It can be modified but is recommended to create dedicated projects for production use.',
-                    )}
-                  >
-                    <Badge isRead color="orange">
-                      {t('Default Project')}
-                    </Badge>
-                  </DetailsDescriptionGroup>
-                )}
-
-                {spec.description && (
-                  <DetailsDescriptionGroup
-                    title={t('Description')}
-                    help={t('Description of the AppProject.')}
-                  >
-                    {spec.description}
-                  </DetailsDescriptionGroup>
-                )}
-
-                <DetailsDescriptionGroup
-                  title={t('Applications')}
-                  help={t('Number of applications using this AppProject.')}
-                >
-                  <Link to={getTabUrl('applications')}>
-                    {applicationsCount}{' '}
-                    {applicationsCount === 1 ? t('application') : t('applications')}
-                  </Link>
-                </DetailsDescriptionGroup>
-
-                <DetailsDescriptionGroup
-                  title={t('Destinations')}
-                  help={t(
-                    'Number of clusters and namespaces where applications are allowed to be deployed.',
+                <DescriptionListGroup>
+                  {isDefaultProject && (
+                    <DetailsDescriptionGroup
+                      title={t('Project Type')}
+                      help={t(
+                        'The default project is created automatically and cannot be deleted. It can be modified but is recommended to create dedicated projects for production use.',
+                      )}
+                    >
+                      <Badge isRead color="orange">
+                        {t('Default Project')}
+                      </Badge>
+                    </DetailsDescriptionGroup>
                   )}
-                >
-                  <Link to={getTabUrl('allowdeny')}>
-                    {destinationsCount}{' '}
-                    {destinationsCount === 1 ? t('destination') : t('destinations')}
-                  </Link>
-                </DetailsDescriptionGroup>
 
-                <DetailsDescriptionGroup
-                  title={t('Source Repositories')}
-                  help={t('Number of allowed source repositories for this AppProject.')}
-                >
-                  {sourceReposCount} {sourceReposCount === 1 ? t('repository') : t('repositories')}
-                </DetailsDescriptionGroup>
+                  {spec.description && (
+                    <DetailsDescriptionGroup
+                      title={t('Description')}
+                      help={t('Description of the AppProject.')}
+                    >
+                      {spec.description}
+                    </DetailsDescriptionGroup>
+                  )}
 
-                <DetailsDescriptionGroup
-                  title={t('Source Namespaces')}
-                  help={t('Number of allowed source namespaces for this AppProject.')}
-                >
-                  {sourceNamespacesCount}{' '}
-                  {sourceNamespacesCount === 1 ? t('namespace') : t('namespaces')}
-                </DetailsDescriptionGroup>
-
-                <DetailsDescriptionGroup
-                  title={t('Roles')}
-                  help={t('Number of roles configured in this AppProject.')}
-                >
-                  <Link to={getTabUrl('roles')}>
-                    {rolesCount} {rolesCount === 1 ? t('role') : t('roles')}
-                  </Link>
-                </DetailsDescriptionGroup>
-
-                <DetailsDescriptionGroup
-                  title={t('Sync Windows')}
-                  help={t('Number of sync windows configured in this AppProject.')}
-                >
-                  <Link to={getTabUrl('syncWindows')}>
-                    {syncWindowsCount}{' '}
-                    {syncWindowsCount === 1 ? t('sync window') : t('sync windows')}
-                  </Link>
-                </DetailsDescriptionGroup>
-
-                {spec.permitOnlyProjectScopedClusters !== undefined && (
                   <DetailsDescriptionGroup
-                    title={t('Project-Scoped Clusters Only')}
+                    title={t('Applications')}
+                    help={t('Number of applications using this AppProject.')}
+                  >
+                    <Link to={getTabUrl('applications')}>
+                      {applicationsCount}{' '}
+                      {applicationsCount === 1 ? t('application') : t('applications')}
+                    </Link>
+                  </DetailsDescriptionGroup>
+
+                  <DetailsDescriptionGroup
+                    title={t('Destinations')}
                     help={t(
-                      'When enabled, applications can only be deployed to clusters that are scoped to this project. This prevents deploying to clusters that are not part of the project.',
+                      'Number of clusters and namespaces where applications are allowed to be deployed.',
                     )}
                   >
-                    <Badge isRead color={spec.permitOnlyProjectScopedClusters ? 'green' : 'grey'}>
-                      {spec.permitOnlyProjectScopedClusters ? t('Enabled') : t('Disabled')}
-                    </Badge>
+                    <Link to={getTabUrl('allowdeny')}>
+                      {destinationsCount}{' '}
+                      {destinationsCount === 1 ? t('destination') : t('destinations')}
+                    </Link>
                   </DetailsDescriptionGroup>
-                )}
+
+                  <DetailsDescriptionGroup
+                    title={t('Source Repositories')}
+                    help={t('Number of allowed source repositories for this AppProject.')}
+                  >
+                    {sourceReposCount} {sourceReposCount === 1 ? t('repository') : t('repositories')}
+                  </DetailsDescriptionGroup>
+
+                  <DetailsDescriptionGroup
+                    title={t('Source Namespaces')}
+                    help={t('Number of allowed source namespaces for this AppProject.')}
+                  >
+                    {sourceNamespacesCount}{' '}
+                    {sourceNamespacesCount === 1 ? t('namespace') : t('namespaces')}
+                  </DetailsDescriptionGroup>
+
+                  <DetailsDescriptionGroup
+                    title={t('Roles')}
+                    help={t('Number of roles configured in this AppProject.')}
+                  >
+                    <Link to={getTabUrl('roles')}>
+                      {rolesCount} {rolesCount === 1 ? t('role') : t('roles')}
+                    </Link>
+                  </DetailsDescriptionGroup>
+
+                  <DetailsDescriptionGroup
+                    title={t('Sync Windows')}
+                    help={t('Number of sync windows configured in this AppProject.')}
+                  >
+                    <Link to={getTabUrl('syncWindows')}>
+                      {syncWindowsCount}{' '}
+                      {syncWindowsCount === 1 ? t('sync window') : t('sync windows')}
+                    </Link>
+                  </DetailsDescriptionGroup>
+
+                  {spec.permitOnlyProjectScopedClusters !== undefined && (
+                    <DetailsDescriptionGroup
+                      title={t('Project-Scoped Clusters Only')}
+                      help={t(
+                        'When enabled, applications can only be deployed to clusters that are scoped to this project. This prevents deploying to clusters that are not part of the project.',
+                      )}
+                    >
+                      <Badge isRead color={spec.permitOnlyProjectScopedClusters ? 'green' : 'grey'}>
+                        {spec.permitOnlyProjectScopedClusters ? t('Enabled') : t('Disabled')}
+                      </Badge>
+                    </DetailsDescriptionGroup>
+                  )}
+                </DescriptionListGroup>
               </DescriptionList>
             </FlexItem>
           </Flex>

@@ -3,7 +3,7 @@ import { RouteComponentProps } from 'react-router';
 
 import { t } from '@gitops/utils/hooks/useGitOpsTranslation';
 import { ApplicationHistory, ApplicationKind } from '@gitops-models/ApplicationModel';
-import { PageSection, PageSectionVariants, Title } from '@patternfly/react-core';
+import { Page, PageSection, PageSectionVariants, Title } from '@patternfly/react-core';
 
 import HistoryList from './History/History';
 
@@ -23,7 +23,7 @@ const ApplicationHistoryTab: React.FC<ApplicationHistoryTabProps> = ({ obj }) =>
   }
 
   return (
-    <div>
+    <Page>
       <PageSection
         variant={PageSectionVariants.default}
         className="co-m-pane__body co-m-pane__body--section-heading"
@@ -33,7 +33,7 @@ const ApplicationHistoryTab: React.FC<ApplicationHistoryTabProps> = ({ obj }) =>
         </Title>
         <HistoryList history={history} obj={obj} />
       </PageSection>
-    </div>
+    </Page>
   );
 };
 

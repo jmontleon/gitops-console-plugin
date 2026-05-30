@@ -20,7 +20,7 @@ export const ArgoCDLink: React.FC<ArgoCDLinkProps> = ({ href }) => {
         height="22px"
         style={{ marginRight: '4px' }}
       />
-      <Tooltip content={t('View in Argo CD')}>
+      <Tooltip content={t('View in Argo CD')} popperProps={{ appendTo: 'inline' }}>
         <ExternalLink stopPropagation={true} href={href}>
           <span>Argo CD</span>
         </ExternalLink>

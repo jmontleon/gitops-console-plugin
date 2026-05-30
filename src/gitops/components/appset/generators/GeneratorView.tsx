@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { ReactNode } from 'react';
 
-import { Card, CardBody, CardTitle, Divider, Icon } from '@patternfly/react-core';
+import { Card, CardBody, CardTitle, Divider } from '@patternfly/react-core';
 
 type GeneratorViewProps = {
   title: string;
@@ -13,7 +13,7 @@ const GeneratorView: React.FC<GeneratorViewProps> = ({ title, icon, children }) 
   <Card>
     <CardTitle>
       <div style={{ display: 'flex', verticalAlign: 'bottom' }}>
-        {icon && <Icon size="lg">{icon}</Icon>}
+        {icon && icon}
         <span style={{ paddingLeft: '6px' }}>{title}</span>
       </div>
       {children && <Divider style={{ paddingTop: '6px', paddingBottom: '4px' }} />}

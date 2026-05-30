@@ -23,7 +23,7 @@ export const FieldLevelHelp: React.FC<FieldLevelHelpProps> = ({
       <Title headingLevel={headingLevel} className={className}>
         {title}
       </Title>
-      <Popover headerContent={<div>{title}</div>} bodyContent={<div>{helpText}</div>}>
+      <Popover appendTo="inline" headerContent={<div>{title}</div>} bodyContent={<div>{helpText}</div>}>
         <button
           className="co-field-level-help"
           aria-label="Help"

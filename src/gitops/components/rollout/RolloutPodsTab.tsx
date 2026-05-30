@@ -2,7 +2,7 @@ import * as React from 'react';
 import { RouteComponentProps } from 'react-router';
 
 import { useGitOpsTranslation } from '@gitops/utils/hooks/useGitOpsTranslation';
-import { PageSection, Title } from '@patternfly/react-core';
+import { Page, PageSection, Title } from '@patternfly/react-core';
 
 import { PodList } from './components/PodList/PodList';
 import { RolloutKind } from './model/RolloutModel';
@@ -17,13 +17,13 @@ type RolloutPodsTabProps = RouteComponentProps<{
 const RolloutPodsTab: React.FC<RolloutPodsTabProps> = ({ obj: rollout }) => {
   const { t } = useGitOpsTranslation();
   return !rollout ? (
-    <div>
+    <Page>
       <PageSection>
         <Title headingLevel="h2" className="co-section-heading">
           {t('Rollout details')}
         </Title>
       </PageSection>
-    </div>
+    </Page>
   ) : (
     <PodList
       rollout={rollout}

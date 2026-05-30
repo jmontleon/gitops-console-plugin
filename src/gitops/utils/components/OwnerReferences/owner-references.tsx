@@ -70,7 +70,7 @@ const OwnerReferenceLink: React.FC<OwnerReferenceLinkProps> = ({ owner, model, n
   const { t } = useGitOpsTranslation();
 
   return (
-    <Tooltip content={<div>{t('public~View {{kind}}', { kind: model.kind })}</div>} position="top">
+    <Tooltip content={<div>{t('public~View {{kind}}', { kind: model.kind })}</div>} position="top" appendTo="inline">
       <span className="pf-v6-u-display-inline-block">
         <ResourceLink
           namespace={namespace}

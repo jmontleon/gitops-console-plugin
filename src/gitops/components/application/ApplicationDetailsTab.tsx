@@ -20,8 +20,6 @@ import {
   DescriptionList,
   Flex,
   FlexItem,
-  PageSection,
-  PageSectionVariants,
   Title,
 } from '@patternfly/react-core';
 
@@ -116,8 +114,7 @@ const ApplicationDetailsTab: React.FC<ApplicationDetailsTabProps> = ({ obj }) =>
   }
   return (
     <div>
-      <PageSection
-        variant={PageSectionVariants.default}
+      <section
         className={classNames('co-m-pane__body', { 'co-m-pane__body--section-heading': true })}
       >
         <Title headingLevel="h2" className="co-section-heading">
@@ -270,7 +267,7 @@ const ApplicationDetailsTab: React.FC<ApplicationDetailsTabProps> = ({ obj }) =>
             </FlexItem>
           </Flex>
         </Flex>
-      </PageSection>
+      </section>
     </div>
   );
 };

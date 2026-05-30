@@ -14,7 +14,6 @@ const ExternalLink = ({ href, text, children, stopPropagation }: ExternalLinkPro
     href={href}
     target="_blank"
     rel="noopener noreferrer"
-    className="pf-v5-c-content"
     {...(stopPropagation ? { onClick: (e) => e.stopPropagation() } : {})}
   >
     {children || text} <ExternalLinkAltIcon />

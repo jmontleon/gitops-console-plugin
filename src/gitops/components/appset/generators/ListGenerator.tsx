@@ -4,7 +4,6 @@ import {
   DataList,
   DataListCell,
   DataListItem,
-  DataListItemCells,
   DataListItemRow,
   ExpandableSection,
 } from '@patternfly/react-core';
@@ -41,15 +40,13 @@ const ListGenerator: React.FC<ListGeneratorProps> = ({ generator }) => {
             {generator.elements.map((item: any, rowIndex: number) => (
               <DataListItem key={rowIndex}>
                 <DataListItemRow>
-                  <DataListItemCells
-                    dataListCells={Object.entries(item).map(
-                      ([key, val]: [string, any], colIndex: number) => (
-                        <DataListCell key={colIndex}>
-                          <strong>{key}:</strong> {displayValue(val)}
-                        </DataListCell>
-                      ),
-                    )}
-                  />
+                  {Object.entries(item).map(
+                    ([key, val]: [string, any], colIndex: number) => (
+                      <DataListCell key={colIndex}>
+                        <strong>{key}:</strong> {displayValue(val)}
+                      </DataListCell>
+                    ),
+                  )}
                 </DataListItemRow>
               </DataListItem>
             ))}

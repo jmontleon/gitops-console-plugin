@@ -10,11 +10,15 @@ import {
   FormHelperText,
   HelperText,
   HelperTextItem,
+  Modal as PfModal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
+  ModalProps as PfModalProps,
+  ModalVariant,
   TextInput,
   Tooltip,
 } from '@patternfly/react-core';
-import { ModalVariant } from '@patternfly/react-core/deprecated';
-import { Modal as PfModal, ModalProps as PfModalProps } from '@patternfly/react-core/deprecated';
 import { StarIcon } from '@patternfly/react-icons';
 
 import { useUserSettingsCompatibility } from './useUserSettingsCompatibility';
@@ -25,12 +29,12 @@ import { useUserSettingsCompatibility } from './useUserSettingsCompatibility';
 // Copied from console @console/shared/src/constants/common
 const STORAGE_PREFIX = 'bridge';
 
-type ModalProps = {
+type ModalWrapperProps = {
   isFullScreen?: boolean;
   ref?: React.LegacyRef<PfModal>;
 } & PfModalProps;
 
-const Modal: React.FC<ModalProps> = ({ isFullScreen = false, className, ...props }) => (
+const Modal: React.FC<ModalWrapperProps> = ({ isFullScreen = false, className, ...props }) => (
   <PfModal
     {...props}
     className={cx('ocs-modal', className)}
@@ -170,10 +174,37 @@ export const FavoriteButton = ({ defaultName }: FavoriteButtonProps) => {
 
       {isModalOpen && (
         <Modal
-          title={t('Add to favorites')}
           isOpen={isModalOpen}
           onClose={handleModalClose}
-          actions={[
+          variant={ModalVariant.small}
+        >
+          <ModalHeader title={t('Add to favorites')} />
+          <ModalBody>
+            <Form id="confirm-favorite-form" onSubmit={handleConfirmStar}>
+              <FormGroup label={t('Name')} isRequired fieldId="input-name">
+                <TextInput
+                  id="confirm-favorite-form-name"
+                  data-test="input-name"
+                  name="name"
+                  type="text"
+                  onChange={(e, v) => handleNameChange(v)}
+                  value={name || ''}
+                  autoFocus
+                  required
+                />
+                {error && (
+                  <FormHelperText>
+                    <HelperText>
+                      <HelperTextItem variant="error" icon={<RedExclamationCircleIcon />}>
+                        {error}
+                      </HelperTextItem>
+                    </HelperText>
+                  </FormHelperText>
+                )}
+              </FormGroup>
+            </Form>
+          </ModalBody>
+          <ModalFooter>
             <Button
               key="confirm"
               variant="primary"
@@ -181,36 +212,11 @@ export const FavoriteButton = ({ defaultName }: FavoriteButtonProps) => {
               form="confirm-favorite"
             >
               {t('Save')}
-            </Button>,
+            </Button>
             <Button key="cancel" variant="link" onClick={handleModalClose}>
               {t('Cancel')}
-            </Button>,
-          ]}
-          variant={ModalVariant.small}
-        >
-          <Form id="confirm-favorite-form" onSubmit={handleConfirmStar}>
-            <FormGroup label={t('Name')} isRequired fieldId="input-name">
-              <TextInput
-                id="confirm-favorite-form-name"
-                data-test="input-name"
-                name="name"
-                type="text"
-                onChange={(e, v) => handleNameChange(v)}
-                value={name || ''}
-                autoFocus
-                required
-              />
-              {error && (
-                <FormHelperText>
-                  <HelperText>
-                    <HelperTextItem variant="error" icon={<RedExclamationCircleIcon />}>
-                      {error}
-                    </HelperTextItem>
-                  </HelperText>
-                </FormHelperText>
-              )}
-            </FormGroup>
-          </Form>
+            </Button>
+          </ModalFooter>
         </Modal>
       )}
     </div>

@@ -25,7 +25,6 @@ import {
   FlexItem,
   PageBody,
   PageSection,
-  PageSectionVariants,
   Title,
 } from '@patternfly/react-core';
 import { DataViewState } from '@patternfly/react-data-view/dist/esm/DataView';
@@ -119,7 +118,7 @@ const ApplicationResourcesTab: React.FC<ApplicationResourcesTabProps> = ({ obj }
   return (
     <div>
       <PageSection
-        variant={PageSectionVariants.default}
+        variant="default"
         className={classNames('co-m-pane__body', { 'co-m-pane__body--section-heading': true })}
       >
         <Title headingLevel="h2" className="co-section-heading">

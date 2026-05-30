@@ -13,8 +13,6 @@ import { useK8sModel } from '@openshift-console/dynamic-plugin-sdk';
 import {
   EmptyState,
   EmptyStateBody,
-  PageSection,
-  PageSectionVariants,
   Title,
   Tooltip,
 } from '@patternfly/react-core';
@@ -253,15 +251,14 @@ const ApplicationSourcesTab: React.FC<ApplicationDetailsTabProps> = ({ obj }) =>
 
   return (
     <div>
-      <PageSection
-        variant={PageSectionVariants.default}
+      <div
         className="co-m-pane__body co-m-pane__body--section-heading"
       >
         <Title headingLevel="h2" className="co-section-heading">
           {t('Application sources')}
         </Title>
         <SourceList sources={sources} obj={obj} argoServer={argoServer} />
-      </PageSection>
+      </div>
     </div>
   );
 };

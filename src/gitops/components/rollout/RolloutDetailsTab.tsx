@@ -8,9 +8,11 @@ import { useObjectModifyPermissions } from '@gitops/utils/utils';
 import { k8sUpdate } from '@openshift-console/dynamic-plugin-sdk';
 import {
   DescriptionList,
+  DescriptionListGroup,
   Flex,
   FlexItem,
   NumberInput,
+  Page,
   PageSection,
   PageSectionVariants,
   Title,
@@ -69,7 +71,7 @@ const RolloutDetailsTab: React.FC<RolloutDetailsTabProps> = ({ obj }) => {
     : '/topology/all-namespaces?view=graph&selectId=' + obj?.metadata?.uid;
 
   return (
-    <div>
+    <Page>
       <PageSection
         variant={PageSectionVariants.default}
         className={classNames('co-m-pane__body', { 'co-m-pane__body--section-heading': true })}
@@ -93,51 +95,53 @@ const RolloutDetailsTab: React.FC<RolloutDetailsTabProps> = ({ obj }) => {
           <Flex flex={{ default: 'flex_2' }} direction={{ default: 'column' }}>
             <FlexItem>
               <DescriptionList className="pf-c-description-list">
-                <DetailsDescriptionGroup
-                  title={t('Replicas')}
-                  help={t('The number of desired replicas for the rollout')}
-                >
-                  <NumberInput
-                    value={obj.spec.replicas}
-                    onChange={onReplicaChange}
-                    onPlus={onReplicaPlus}
-                    onMinus={onReplicaMinus}
-                    inputName="replicas"
-                    inputAriaLabel="replicas"
-                    minusBtnAriaLabel="minus"
-                    plusBtnAriaLabel="plus"
-                    min={0}
-                    isDisabled={!canUpdate}
-                  />
-                </DetailsDescriptionGroup>
+                <DescriptionListGroup>
+                  <DetailsDescriptionGroup
+                    title={t('Replicas')}
+                    help={t('The number of desired replicas for the rollout')}
+                  >
+                    <NumberInput
+                      value={obj.spec.replicas}
+                      onChange={onReplicaChange}
+                      onPlus={onReplicaPlus}
+                      onMinus={onReplicaMinus}
+                      inputName="replicas"
+                      inputAriaLabel="replicas"
+                      minusBtnAriaLabel="minus"
+                      plusBtnAriaLabel="plus"
+                      min={0}
+                      isDisabled={!canUpdate}
+                    />
+                  </DetailsDescriptionGroup>
 
-                <DetailsDescriptionGroup
-                  title={t('Status')}
-                  help={t('The current status of the rollout')}
-                >
-                  <Flex>
-                    <FlexItem>
-                      <RolloutStatusFragment
-                        status={obj?.status?.phase}
-                        message={obj?.status?.message}
-                      />
-                    </FlexItem>
-                  </Flex>
-                </DetailsDescriptionGroup>
+                  <DetailsDescriptionGroup
+                    title={t('Status')}
+                    help={t('The current status of the rollout')}
+                  >
+                    <Flex>
+                      <FlexItem>
+                        <RolloutStatusFragment
+                          status={obj?.status?.phase}
+                          message={obj?.status?.message}
+                        />
+                      </FlexItem>
+                    </Flex>
+                  </DetailsDescriptionGroup>
 
-                <DetailsDescriptionGroup
-                  title={t('Strategy')}
-                  help={t('Whether the rollout is using a blue-green or canary strategy')}
-                >
-                  <Flex>
-                    <FlexItem>{obj?.spec?.strategy?.blueGreen ? 'Blue-Green' : 'Canary'}</FlexItem>
-                  </Flex>
-                </DetailsDescriptionGroup>
-                {obj?.spec?.strategy?.blueGreen ? (
-                  <BlueGreenServices rollout={obj} />
-                ) : (
-                  <CanaryServices rollout={obj} />
-                )}
+                  <DetailsDescriptionGroup
+                    title={t('Strategy')}
+                    help={t('Whether the rollout is using a blue-green or canary strategy')}
+                  >
+                    <Flex>
+                      <FlexItem>{obj?.spec?.strategy?.blueGreen ? 'Blue-Green' : 'Canary'}</FlexItem>
+                    </Flex>
+                  </DetailsDescriptionGroup>
+                  {obj?.spec?.strategy?.blueGreen ? (
+                    <BlueGreenServices rollout={obj} />
+                  ) : (
+                    <CanaryServices rollout={obj} />
+                  )}
+                </DescriptionListGroup>
               </DescriptionList>
             </FlexItem>
           </Flex>
@@ -149,7 +153,7 @@ const RolloutDetailsTab: React.FC<RolloutDetailsTabProps> = ({ obj }) => {
         </Title>
         <Conditions conditions={obj?.status?.conditions} />
       </PageSection>
-    </div>
+    </Page>
   );
 };
 

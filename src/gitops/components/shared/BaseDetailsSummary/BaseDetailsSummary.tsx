@@ -43,8 +43,8 @@ export const DetailsDescriptionGroup = (
   props: React.PropsWithChildren<DetailsDescriptionGroupProps>,
 ) => {
   return (
-    <DescriptionListGroup className="pf-c-description-list__group">
-      <DescriptionListTermHelpText className="pf-c-description-list__term">
+    <DescriptionListGroup>
+      <DescriptionListTermHelpText>
         <Popover headerContent={<div>{props.title}</div>} bodyContent={<div>{props.help}</div>}>
           <DescriptionListTermHelpTextButton>{props.title}</DescriptionListTermHelpTextButton>
         </Popover>

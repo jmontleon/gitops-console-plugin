@@ -9,7 +9,7 @@ interface EnvironmentEmptyStateProps {
 
 // TODO find alternative for <EmptyStateIcon variant="container" component={CubesIcon} />
 const EnvironmentEmptyState: React.FC<EnvironmentEmptyStateProps> = ({ emptyStateMsg }) => (
-  <EmptyState variant={EmptyStateVariant.full} icon={CubesIcon}>
+  <EmptyState variant={EmptyStateVariant.full} icon={CubesIcon} titleText="">
     <EmptyStateBody>{emptyStateMsg}</EmptyStateBody>
   </EmptyState>
 );

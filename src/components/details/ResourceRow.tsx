@@ -31,12 +31,10 @@ const ResourceRow: React.FC<ResourceRowProps> = ({
             total: resources?.length.toString() ?? '0',
           })}
         >
-          <SplitItem>
-            <>
+          <SplitItem component={<>
               {degradedResources.length}
               <HeartBrokenIcon color={RedColor.value} className="co-icon-space-l" />
-            </>
-          </SplitItem>
+            </>} />
         </Tooltip>
       )}
       {nonSyncedResources.length > 0 && (
@@ -46,12 +44,10 @@ const ResourceRow: React.FC<ResourceRowProps> = ({
             total: resources?.length.toString() ?? '0',
           })}
         >
-          <SplitItem>
-            <>
+          <SplitItem component={<>
               {nonSyncedResources.length}
               <ExclamationTriangleIcon color={YellowColor.value} className="co-icon-space-l" />
-            </>
-          </SplitItem>
+            </>} />
         </Tooltip>
       )}
       {(degradedResources === null || degradedResources.length === 0) &&

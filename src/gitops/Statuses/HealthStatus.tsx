@@ -48,6 +48,7 @@ const HealthStatus: React.FC<HealthProps> = ({ status, message }) => {
           aria-label="Health Status"
           headerContent={<div>{status}</div>}
           bodyContent={<div>{message}</div>}
+          appendTo="inline"
         >
           <Button variant="link" isInline component="span">
             {targetIcon} {status}
