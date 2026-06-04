@@ -111,12 +111,12 @@
     "classnames": "2.x",
     "git-url-parse": "^13.1.0",
     "react": "^17.0.2",
-    "react-redux": "7.2.2",
+    "react-redux": "7.2.9",
     "react-router": "5.3.x",
     "react-router-dom": "5.3.x",
     "react-router-dom-v5-compat": "^6.11.2",
     "react-router-hash-link": "^2.0.0",
-    "redux": "4.0.1"
+    "redux": "^4.0.4"
   },
   "//TODO": [
     "For @patternfly/react-icons: find another solution for icons from older react-icons version and remove this dependency."

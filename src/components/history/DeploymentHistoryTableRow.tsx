@@ -17,7 +17,7 @@ export const DeploymentHistoryTableRow: React.FC<RowProps<GitOpsHistoryData>> = 
         className={DeploymentHistoryTableColumnClasses[0]}
         activeColumnIDs={activeColumnIDs}
       >
-        <Timestamp timestamp={data.deployed_at} key={data.deployed_at} />
+        <Timestamp timestamp={String(data.deployed_at)} key={data.deployed_at} />
       </TableData>
       <TableData
         id="message"

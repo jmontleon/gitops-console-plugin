@@ -2,6 +2,7 @@ import * as React from 'react';
 import classNames from 'classnames';
 
 type ExternalLinkProps = {
+  children?: React.ReactNode;
   href: string;
   text?: React.ReactNode;
   additionalClassName?: string;
